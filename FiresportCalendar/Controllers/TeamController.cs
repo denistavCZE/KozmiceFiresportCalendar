@@ -163,7 +163,9 @@ namespace FiresportCalendar.Controllers
             if (team == null)
                 return NotFound();
             
-            team.TeamRaces = team.TeamRaces.OrderBy(tr => tr.Race.DateTime).ToList();
+            team.TeamRaces = team.TeamRaces.Where(tr => !tr.Race.Timer) // TO REFACTOR - Timer nyní slouží jako trénink
+                .OrderBy(tr => tr.Race.DateTime).ToList();
+            
 
             return View(team);
         }
